@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#065f46" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Munajat Doa" />
+  <title>Munajat — Panduan Doa Lengkap &amp; Khusyuk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f6f0;
+      --surface: #ffffff;
+      --surface-alt: #f1ede2;
+      --text: #1c2421;
+      --text-muted: #52605b;
+      --primary: #065f46;
+      --primary-light: #d1fae5;
+      --primary-dark: #044634;
+      --accent: #b45309;
+      --border: #e2ddd0;
+      --arabic-size: 30px;
+      --shadow: 0 4px 20px rgba(6, 95, 70, 0.07);
+    }
+
+    body.dark {
+      --bg: #0f1715;
+      --surface: #172320;
+      --surface-alt: #1f2e2a;
+      --text: #eef3f1;
+      --text-muted: #9bb0a9;
+      --primary: #10b981;
+      --primary-light: rgba(16, 185, 129, 0.16);
+      --primary-dark: #059669;
+      --accent: #f59e0b;
+      --border: #283a35;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    .header-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #065f46, #047857);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(6, 95, 70, 0.25);
+    }
+
+    .brand h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn:hover {
+      background: var(--surface-alt);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-active {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* Mode Switcher Bar */
+    .mode-bar {
+      max-width: 920px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 4px;
+      gap: 4px;
+      box-shadow: var(--shadow);
+    }
+
+    .mode-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s ease;
+    }
+
+    .mode-tab.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Settings Drawer */
+    .settings-panel {
+      max-width: 920px;
+      margin: 12px auto 0;
+      padding: 0 16px;
+      display: none;
+    }
+
+    .settings-panel.open {
+      display: block;
+    }
+
+    .settings-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 14px;
+    }
+
+    .setting-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .setting-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    input[type="range"] {
+      accent-color: var(--primary);
+      width: 140px;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 920px;
+      margin: 16px auto 64px;
+      padding: 0 16px;
+    }
+
+    /* Arabic Typography */
+    .arabic-text {
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+      font-size: var(--arabic-size);
+      line-height: 2.45;
+      word-spacing: 0.14em;
+      direction: rtl;
+      text-align: right;
+      color: var(--text);
+      font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+      text-rendering: optimizeLegibility;
+      padding: 12px 4px;
+    }
+
+    /* Word-by-Word Grid */
+    .wbw-container {
+      display: flex;
+      flex-wrap: wrap;
+      direction: rtl;
+      gap: 8px;
+      margin: 12px 0;
+      padding: 12px;
+      background: var(--surface-alt);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .wbw-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      text-align: center;
+      min-width: 68px;
+      flex: 0 1 auto;
+    }
+
+    .wbw-ar {
+      font-family: 'Amiri', serif;
+      font-size: calc(var(--arabic-size) * 0.78);
+      line-height: 1.9;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .wbw-id {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      direction: ltr;
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    /* Prayer Card */
+    .prayer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 12px;
+    }
+
+    .badge-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 8px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-right: 8px;
+    }
+
+    .prayer-title {
+      font-size: 1rem;
+      font-weight: 700;
+      display: inline;
+    }
+
+    .prayer-cat {
+      font-size: 0.74rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .latin-text {
+      font-size: 0.92rem;
+      font-style: italic;
+      color: var(--primary);
+      margin-top: 10px;
+      line-height: 1.65;
+    }
+
+    .indo-text {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      line-height: 1.7;
+      background: var(--surface-alt);
+      padding: 12px 14px;
+      border-radius: 12px;
+    }
+
+    .card-footer {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tasbih-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-alt);
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* Mode Khusyuk */
+    .khusyuk-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      border-radius: 14px;
+    }
+
+    .khusyuk-select {
+      flex: 1 1 240px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-alt);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    .khusyuk-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .khusyuk-nav .btn {
+      justify-content: center;
+      padding: 13px;
+      font-size: 0.9rem;
+    }
+
+    /* List Filter */
+    .search-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .search-input {
+      flex: 1 1 220px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .cat-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    .cat-pill {
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cat-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      max-width: 460px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    }
+
+    .modal-box h3 { font-size: 1.05rem; margin-bottom: 10px; }
+    .modal-box ol { padding-left: 20px; font-size: 0.88rem; color: var(--text-muted); display: grid; gap: 8px; margin-bottom: 16px; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 120;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">☪</div>
+      <div>
+        <h1>Munajat Doa</h1>
+        <p>34 Doa Shahih &amp; Qur'ani</p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <button class="btn" onclick="changeFontSize(-2)" title="Perkecil Huruf Arab">ع-</button>
+      <button class="btn" onclick="changeFontSize(2)" title="Perbesar Huruf Arab">ع+</button>
+      <button class="btn" id="btnWbwTop" onclick="toggleOption('showWbw')">Per Kata</button>
+      <button class="btn" onclick="toggleSettings()">⚙ Tampilan</button>
+      <button class="btn btn-primary" id="btnInstallPwa" onclick="handleInstallClick()">📲 Install</button>
+      <button class="btn" id="btnTheme" onclick="toggleTheme()" title="Mode Malam">🌙</button>
+    </div>
+  </div>
+</header>
+
+<div class="mode-bar">
+  <div class="mode-tabs">
+    <button class="mode-tab active" id="tab-khusyuk" onclick="setMode('khusyuk')">🧘 Mode Khusyuk</button>
+    <button class="mode-tab" id="tab-all" onclick="setMode('all')">📖 Daftar (34 Doa)</button>
+    <button class="mode-tab" id="tab-fav" onclick="setMode('fav')">⭐ Favorit (<span id="favCount">0</span>)</button>
+  </div>
+</div>
+
+<div class="settings-panel" id="settingsPanel">
+  <div class="settings-card">
+    <div class="setting-row">
+      <span class="setting-label">Ukuran Huruf Arab (<span id="fontSizeLabel">30px</span>)</span>
+      <div class="chip-group">
+        <button class="btn" onclick="setFontSize(24)">Kecil</button>
+        <button class="btn" onclick="setFontSize(30)">Sedang</button>
+        <button class="btn" onclick="setFontSize(38)">Besar</button>
+        <button class="btn" onclick="setFontSize(46)">Ekstra</button>
+        <input type="range" id="fontSlider" min="22" max="52" value="30" oninput="setFontSize(Number(this.value))" />
+      </div>
+    </div>
+    <div class="setting-row">
+      <span class="setting-label">Elemen Bacaan</span>
+      <div class="chip-group">
+        <button class="btn" id="opt-showWbw" onclick="toggleOption('showWbw')">Terjemah Per Kata</button>
+        <button class="btn" id="opt-showLatin" onclick="toggleOption('showLatin')">Teks Latin</button>
+        <button class="btn" id="opt-showIndo" onclick="toggleOption('showIndo')">Arti Lengkap</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main id="appContainer"></main>
+
+<div class="modal-backdrop" id="installModal" onclick="if(event.target===this) closeInstallModal()">
+  <div class="modal-box">
+    <h3>📲 Cara Install Munajat Doa di Android</h3>
+    <ol>
+      <li>Buka halaman ini melalui <strong>Google Chrome</strong> di HP Android Anda (pastikan menggunakan alamat <code>https://</code>).</li>
+      <li>Ketuk ikon menu <strong>titik tiga (⋮)</strong> di pojok kanan atas browser Chrome.</li>
+      <li>Pilih menu <strong>Tambahkan ke Layar utama</strong> (<em>Add to Home screen</em>) atau <strong>Install aplikasi</strong>.</li>
+      <li>Ketuk <strong>Install</strong>. Aplikasi akan muncul di layar utama dan bisa dibuka penuh secara <strong>offline</strong> tanpa kuota internet.</li>
+    </ol>
+    <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="closeInstallModal()">Mengerti</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PRAYERS = [
+  {
+    id: 1,
+    cat: "1. Pembukaan dan Pujian",
+    title: "Ta'awudz, Basmalah, Hamdalah, dan Shalawat",
+    ref: "Pembuka Doa",
+    ar: "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ. بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ. الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ، حَمْدًا يُوَافِي نِعَمَهُ وَيُكَافِئُ مَزِيدَهُ. يَا رَبَّنَا لَكَ الْحَمْدُ كَمَا يَنْبَغِي لِجَلَالِ وَجْهِكَ الْكَرِيمِ وَعَظِيمِ سُلْطَانِكَ. اللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحَمَّدٍ.",
+    latin: "A'uudzu billaahi minasy syaithoonir rojiim. Bismillaahir rohmaanir rohiim. Alhamdulillaahi robbil 'aalamiin, hamday yuwaafii ni'amahu wa yukaafii maziidah. Yaa robbanaa lakal hamdu kamaa yambaghii lijalaali wajhikal kariimi wa 'azhiimi sulthoonik. Allaahumma sholli 'alaa sayyidinaa muhammadiw wa 'alaa aali sayyidinaa muhammad.",
+    indo: "Aku berlindung kepada Allah dari godaan setan yang terkutuk. Dengan nama Allah Yang Maha Pemurah lagi Maha Penyayang. Segala puji bagi Allah Tuhan seluruh alam, dengan pujian yang sesuai dengan nikmat-Nya dan memadai dengan penambahannya. Wahai Tuhan kami, hanya bagi-Mu segala puji, sebagaimana pujian itu patut terhadap keagungan dan kemuliaan-Mu serta keluhuran kerajaan-Mu. Ya Allah, limpahkanlah rahmat dan kesejahteraan kepada junjungan kita Nabi Muhammad beserta keluarganya.",
+    wbw: [
+      ["أَعُوذُ بِاللَّهِ","Aku berlindung kepada Allah"],["مِنَ الشَّيْطَانِ الرَّجِيمِ","dari setan yang terkutuk"],["بِسْمِ اللَّهِ","Dengan nama Allah"],["الرَّحْمَنِ الرَّحِيمِ","Maha Pengasih Maha Penyayang"],["الْحَمْدُ لِلَّهِ","Segala puji bagi Allah"],["رَبِّ الْعَالَمِينَ","Tuhan semesta alam"],["حَمْدًا يُوَافِي نِعَمَهُ","pujian yang menepati nikmat-Nya"],["وَيُكَافِئُ مَزِيدَهُ","dan memadai tambahannya"],["يَا رَبَّنَا لَكَ الْحَمْدُ","Wahai Tuhan kami bagi-Mu pujian"],["كَمَا يَنْبَغِي","sebagaimana layaknya"],["لِجَلَالِ وَجْهِكَ الْكَرِيمِ","bagi keagungan wajah-Mu yang mulia"],["وَعَظِيمِ سُلْطَانِكَ","dan kebesaran kekuasaan-Mu"],["اللَّهُمَّ صَلِّ","Ya Allah limpahkanlah shalawat"],["عَلَى سَيِّدِنَا مُحَمَّدٍ","atas junjungan kami Muhammad"],["وَعَلَى آلِ سَيِّدِنَا مُحَمَّدٍ","dan atas keluarga junjungan kami Muhammad"]
+    ]
+  },
+  {
+    id: 2,
+    cat: "1. Pembukaan dan Pujian",
+    title: "Doa dengan Asmaul Husna",
+    ref: "HR. Abu Dawud (Shahih)",
+    ar: "اللَّهُمَّ إِنِّي أَسْأَلُكَ بِأَنَّ لَكَ الْحَمْدُ، لَا إِلَهَ إِلَّا أَنْتَ، وَحْدَكَ لَا شَرِيكَ لَكَ الْمَنَّانُ، بَدِيعُ السَّمَوَاتِ وَالْأَرْضِ، يَا ذَا الْجَلَالِ وَالْإِكْرَامِ، يَا حَيُّ يَا قَيُّومُ.",
+    latin: "Allaahumma innii as-aluka bi-anna lakal hamdu, laa ilaaha illaa anta, wahdaka laa syariika lakal mannaanu, badii'us samawaati wal ardl, yaa dzal jalaali wal ikroom, yaa hayyu yaa qoyyuum.",
+    indo: "Ya Allah, hamba memohon kepada-Mu dengan segala pujian untuk-Mu, tidak ada Tuhan yang berhak disembah selain-Mu, Engkau Esa, tidak memiliki sekutu, Engkau Pemberi anugerah, Engkau Pencipta langit dan bumi, wahai Dzat yang Maha Terpuji dan Maha Mulia, wahai Dzat yang Maha Hidup dan terus mengurus makhluk.",
+    wbw: [
+      ["اللَّهُمَّ إِنِّي أَسْأَلُكَ","Ya Allah sungguh aku memohon kepada-Mu"],["بِأَنَّ لَكَ الْحَمْدُ","bahwa milik-Mu segala puji"],["لَا إِلَهَ إِلَّا أَنْتَ","tiada Tuhan selain Engkau"],["وَحْدَكَ لَا شَرِيكَ لَكَ","Esa Engkau tiada sekutu bagi-Mu"],["الْمَنَّانُ","Maha Pemberi anugerah"],["بَدِيعُ السَّمَوَاتِ وَالْأَرْضِ","Pencipta langit dan bumi"],["يَا ذَا الْجَلَالِ وَالْإِكْرَامِ","Wahai Pemilik keagungan dan kemuliaan"],["يَا حَيُّ يَا قَيُّومُ","Wahai Yang Maha Hidup & Maha Berdiri Sendiri"]
+    ]
+  },
+  {
+    id: 3,
+    cat: "1. Pembukaan dan Pujian",
+    title: "Doa Kepasrahan dan Ketauhidan Utama",
+    ref: "HR. Bukhari & Muslim",
+    ar: "اللَّهُمَّ لَكَ أَسْلَمْتُ، وَبِكَ آمَنْتُ، وَعَلَيْهِ تَوَكَّلْتُ، وَإِلَيْكَ أَنَبْتُ، وَبِكَ خَاصَمْتُ. اللَّهُمَّ إِنِّي أَعُوذُ بِعِزَّتِكَ لاَ إِلَهَ إِلاَّ أَنْتَ أَنْ تُضِلَّنِي، أَنْتَ الْحَيُّ الَّذِي لاَ يَمُوتُ، وَالْجِنُّ وَالإِنْسُ يَمُوتُونَ.",
+    latin: "Allaahumma laka aslamtu, wa bika aamantu, wa 'alaika tawakkaltu, wa ilaika anabtu, wa bika khooshomtu. Allaahumma innii a'uudzu bi'izzatika laa ilaaha illaa anta an tudhillanii, antal hayyul ladzii laa yamutu, wal jinnu wal insu yamuutuun.",
+    indo: "Ya Allah, hanya kepada-Mu aku berserah diri, kepada-Mu aku beriman, kepada-Mu aku bertawakal, kepada-Mu aku kembali, dan dengan pertolongan-Mu aku membela diri. Ya Allah, aku berlindung dengan keagungan-Mu—tidak ada Tuhan selain Engkau—dari Engkau menyesatkanku. Engkaulah Yang Maha Hidup dan tidak akan mati, sedangkan jin dan manusia semuanya akan mati.",
+    wbw: [
+      ["اللَّهُمَّ لَكَ أَسْلَمْتُ","Ya Allah kepada-Mu aku berserah diri"],["وَبِكَ آمَنْتُ","dan kepada-Mu aku beriman"],["وَعَلَيْكَ تَوَكَّلْتُ","dan kepada-Mu aku bertawakal"],["وَإِلَيْكَ أَنَبْتُ","dan kepada-Mu aku kembali"],["وَبِكَ خَاصَمْتُ","dan dengan-Mu aku membela diri"],["أَعُوذُ بِعِزَّتِكَ","aku berlindung dengan keagungan-Mu"],["لاَ إِلَهَ إِلاَّ أَنْتَ","tiada Tuhan selain Engkau"],["أَنْ تُضِلَّنِي","dari Engkau menyesatkanku"],["أَنْتَ الْحَيُّ الَّذِي لاَ يَمُوتُ","Engkau Yang Maha Hidup yang tidak mati"],["وَالْجِنُّ وَالإِنْسُ يَمُوتُونَ","sedangkan jin dan manusia akan mati"]
+    ]
+  },
+  {
+    id: 4,
+    cat: "2. Memohon Ampunan dan Taubat",
+    title: "Penghulu Istighfar / Sayyidul Istighfar",
+    ref: "HR. Bukhari",
+    ar: "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.",
+    latin: "Allaahumma anta robbii laa ilaaha illaa anta, kholaqtanii wa anaa 'abduka wa anaa 'alaa 'ahdika wa wa'dika mastatho'tu. A'uudzu bika min syarri maa shona'tu. Abuu-u laka bini'matika 'alayya wa abuu-u bidzambii faghfir lii fa-innahu laa yaghfirudz dzunuuba illaa anta.",
+    indo: "Ya Allah, Engkau adalah Tuhanku, tidak ada Tuhan yang berhak disembah selain Engkau. Engkau yang menciptakanku dan aku adalah hamba-Mu. Aku menetapi perjanjian-Mu dan janji-Mu sesuai kemampuanku. Aku berlindung kepada-Mu dari keburukan perbuatanku, aku mengakui nikmat-Mu kepadaku dan aku mengakui dosaku kepada-Mu, maka ampunilah aku. Sebab tidak ada yang dapat mengampuni dosa selain Engkau.",
+    wbw: [
+      ["اللَّهُمَّ أَنْتَ رَبِّي","Ya Allah Engkau Tuhanku"],["لَا إِلَهَ إِلَّا أَنْتَ","tiada Tuhan selain Engkau"],["خَلَقْتَنِي وَأَنَا عَبْدُكَ","Engkau menciptakanku dan aku hamba-Mu"],["وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ","dan aku di atas janji-Mu"],["مَا اسْتَطَعْتُ","semampuku"],["أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ","aku berlindung dari buruknya perbuatanku"],["أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ","aku mengakui nikmat-Mu atasku"],["وَأَبُوءُ بِذَنْبِي","dan aku mengakui dosaku"],["فَاغْفِرْ لِي","maka ampunilah aku"],["فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ","karena tiada yang mengampuni dosa selain Engkau"]
+    ]
+  },
+  {
+    id: 5,
+    cat: "2. Memohon Ampunan dan Taubat",
+    title: "Doa Taubat Nabi Adam",
+    ref: "QS. Al-A'raf: 23",
+    ar: "رَبَّنَا ظَلَمْنَا أَنْفُسَنَا وَإِنْ لَمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ.",
+    latin: "Robbanaa zhalamnaa anfusanaa wa illam taghfirlanaa watarhamnaa lanakuunanna minal khoosiriin.",
+    indo: "Ya Tuhan kami, kami telah menzalimi diri kami sendiri. Jika Engkau tidak mengampuni kami dan memberi rahmat kepada kami, niscaya kami termasuk orang-orang yang rugi.",
+    wbw: [
+      ["رَبَّنَا","Ya Tuhan kami"],["ظَلَمْنَا أَنْفُسَنَا","kami telah menzalimi diri kami"],["وَإِنْ لَمْ تَغْفِرْ لَنَا","dan jika Engkau tidak mengampuni kami"],["وَتَرْحَمْنَا","dan merahmati kami"],["لَنَكُونَنَّ","niscaya kami pasti menjadi"],["مِنَ الْخَاسِرِينَ","termasuk orang-orang yang rugi"]
+    ]
+  },
+  {
+    id: 6,
+    cat: "2. Memohon Ampunan dan Taubat",
+    title: "Doa Nabi Yunus saat Kesulitan",
+    ref: "QS. Al-Anbiya: 87 / HR. Tirmidzi",
+    ar: "لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ.",
+    latin: "Laa ilaaha illaa anta subhaanaka innii kuntu minaz zhoolimiin.",
+    indo: "Tidak ada Tuhan selain Engkau. Maha Suci Engkau, sungguh aku termasuk orang-orang yang zalim.",
+    wbw: [
+      ["لَا إِلَهَ","Tidak ada Tuhan"],["إِلَّا أَنْتَ","selain Engkau"],["سُبْحَانَكَ","Maha Suci Engkau"],["إِنِّي كُنْتُ","sungguh aku adalah"],["مِنَ الظَّالِمِينَ","termasuk orang-orang yang zalim"]
+    ]
+  },
+  {
+    id: 7,
+    cat: "2. Memohon Ampunan dan Taubat",
+    title: "Doa Pengakuan Dosa Sebelum Salam / Tasyahud Akhir",
+    ref: "HR. Bukhari & Muslim",
+    ar: "اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا، وَلاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ، فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ، وَارْحَمْنِي إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ.",
+    latin: "Allaahumma innii zholamtu nafsii zhulman katsiiroo, wa laa yaghfirudz dzunuuba illaa anta, faghfir lii maghfirotam min 'indika warhamnii innaka antal ghofuurur rohiim.",
+    indo: "Ya Allah, sesungguhnya aku telah menzalimi diriku sendiri dengan kezaliman yang banyak, dan tidak ada yang mengampuni dosa-dosa selain Engkau. Maka ampunilah aku dengan ampunan dari sisi-Mu, dan rahmatilah aku. Sesungguhnya Engkau Maha Pengampun lagi Maha Penyayang.",
+    wbw: [
+      ["اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي","Ya Allah sungguh aku menzalimi diriku"],["ظُلْمًا كَثِيرًا","dengan kezaliman yang banyak"],["وَلاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ","dan tiada yang mengampuni dosa selain Engkau"],["فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ","maka ampunilah aku dengan ampunan dari sisi-Mu"],["وَارْحَمْنِي","dan rahmatilah aku"],["إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ","sungguh Engkau Maha Pengampun lagi Maha Penyayang"]
+    ]
+  },
+  {
+    id: 8,
+    cat: "2. Memohon Ampunan dan Taubat",
+    title: "Ampunan untuk Diri, Orang Tua, dan Mukminin",
+    ref: "Doa Pilihan",
+    ar: "رَبَّنَا اغْفِرْ لَنَا وَلِوَالِدِينَا وَلِجَمِيعِ الْمُسْلِمِينَ وَالْمُسْلِمَاتِ وَالْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ الْأَحْيَاءِ مِنْهُمْ وَالْأَمْوَاتِ، إِنَّكَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.",
+    latin: "Robbanaghfirlanaa wali waalidiinaa wali jamii'il muslimiina wal muslimaati wal mu'miniina wal mu'minaati al-ahyaa-i minhum wal amwaat, innaka 'alaa kulli syai-ing qodiir.",
+    indo: "Ya Tuhan kami, ampunilah dosa kami dan dosa-dosa orang tua kami, dan bagi semua orang Islam laki-laki dan perempuan, orang-orang mukmin laki-laki dan perempuan, yang masih hidup dan yang sudah mati. Sesungguhnya Engkau Dzat yang Maha Kuasa atas segala-galanya.",
+    wbw: [
+      ["رَبَّنَا اغْفِرْ لَنَا","Ya Tuhan kami ampunilah kami"],["وَلِوَالِدِينَا","dan kedua orang tua kami"],["وَلِجَمِيعِ الْمُسْلِمِينَ وَالْمُسْلِمَاتِ","dan seluruh muslimin dan muslimat"],["وَالْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ","dan mukminin dan mukminat"],["الْأَحْيَاءِ مِنْهُمْ وَالْأَمْوَاتِ","yang masih hidup maupun yang wafat"],["إِنَّكَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ","sungguh Engkau Maha Kuasa atas segala sesuatu"]
+    ]
+  },
+  {
+    id: 9,
+    cat: "3. Keteguhan Hati, Hidayah, dan Ilmu",
+    title: "Doa Ketetapan Hati di Atas Agama",
+    ref: "HR. Tirmidzi (Shahih)",
+    ar: "يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ.",
+    latin: "Yaa muqollibal quluub tsabbit qolbii 'alaa diinik.",
+    indo: "Wahai Dzat yang membolak-balikkan hati, tetapkanlah hatiku di atas agama-Mu.",
+    wbw: [
+      ["يَا مُقَلِّبَ الْقُلُوبِ","Wahai Dzat yang membolak-balikkan hati"],["ثَبِّتْ قَلْبِي","tetapkanlah hatiku"],["عَلَى دِينِكَ","di atas agama-Mu"]
+    ]
+  },
+  {
+    id: 10,
+    cat: "3. Keteguhan Hati, Hidayah, dan Ilmu",
+    title: "Keteguhan Hati / Perlindungan dari Kesesatan",
+    ref: "QS. Ali 'Imran: 8",
+    ar: "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً ۚ إِنَّكَ أَنْتَ الْوَهَّابُ.",
+    latin: "Robbanaa laa tuzigh quluubanaa ba'da idz hadaitanaa wa hablanaa mil ladunka rohmatan innaka antal wahhaab.",
+    indo: "Ya Tuhan kami, janganlah Engkau condongkan hati kami kepada kesesatan setelah Engkau berikan petunjuk kepada kami, dan karuniakanlah kepada kami rahmat dari sisi-Mu. Sesungguhnya Engkau Maha Pemberi.",
+    wbw: [
+      ["رَبَّنَا لَا تُزِغْ قُلُوبَنَا","Ya Tuhan kami jangan condongkan hati kami"],["بَعْدَ إِذْ هَدَيْتَنَا","setelah Engkau memberi petunjuk kepada kami"],["وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً","dan karuniakanlah rahmat dari sisi-Mu"],["إِنَّكَ أَنْتَ الْوَهَّابُ","sungguh Engkau Maha Pemberi"]
+    ]
+  },
+  {
+    id: 11,
+    cat: "3. Keteguhan Hati, Hidayah, dan Ilmu",
+    title: "Memohon Hidayah, Ketakwaan, Kehormatan, dan Kecukupan",
+    ref: "HR. Muslim",
+    ar: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنى.",
+    latin: "Allaahumma innii as-alukal hudaa wat tuqoo wal 'afaafa wal ghinaa.",
+    indo: "Ya Allah, sesungguhnya aku memohon kepada-Mu petunjuk, ketakwaan, kehormatan diri (terhindar dari maksiat), dan kecukupan (tidak bergantung pada makhluk).",
+    wbw: [
+      ["اللَّهُمَّ إِنِّي أَسْأَلُكَ","Ya Allah sungguh aku memohon kepada-Mu"],["الْهُدَى","petunjuk / hidayah"],["وَالتُّقَى","dan ketakwaan"],["وَالْعَفَافَ","dan kehormatan diri"],["وَالْغِنى","dan kecukupan jiwa"]
+    ]
+  },
+  {
+    id: 12,
+    cat: "3. Keteguhan Hati, Hidayah, dan Ilmu",
+    title: "Doa Memohon Ketaatan dan Kebaikan Jiwa",
+    ref: "HR. Muslim",
+    ar: "اللَّهُمَّ آتِ نَفْسِي تَقْوَاهَا، وَزَكِّهَا أَنْتَ خَيْرُ مَنْ زَكَّاهَا، أَنْتَ وَلِيُّهَا وَمَوْلاَهَا.",
+    latin: "Allaahumma aati nafsii taqwaahaa, wa zakkihaa anta khoiru man zakkaahaa, anta waliyyuhaa wa maulaahaa.",
+    indo: "Ya Allah, berikanlah ketakwaan pada jiwaku, dan bersihkanlah jiwaku. Engkaulah sebaik-baik Dzat yang menyucikannya, Engkaulah Pelindung dan Pemiliknya.",
+    wbw: [
+      ["اللَّهُمَّ آتِ نَفْسِي تَقْوَاهَا","Ya Allah berilah jiwaku ketakwaannya"],["وَزَكِّهَا","dan sucikanlah ia"],["أَنْتَ خَيْرُ مَنْ زَكَّاهَا","Engkau sebaik-baik yang menyucikannya"],["أَنْتَ وَلِيُّهَا وَمَوْلاَهَا","Engkaulah Pelindung dan Pemiliknya"]
+    ]
+  },
+  {
+    id: 13,
+    cat: "3. Keteguhan Hati, Hidayah, dan Ilmu",
+    title: "Doa Meminta Ilmu, Rezeki, dan Amal yang Diterima",
+    ref: "HR. Ibnu Majah (Shahih)",
+    ar: "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا.",
+    latin: "Allaahumma innii as-aluka 'ilman naafi'an, wa rizqon thoyyiban, wa 'amalan mutaqobbalan.",
+    indo: "Ya Allah, sungguh aku memohon kepada-Mu ilmu yang bermanfaat, rezeki yang halal (baik), dan amal yang diterima.",
+    wbw: [
+      ["اللَّهُمَّ إِنِّي أَسْأَلُكَ","Ya Allah sungguh aku memohon kepada-Mu"],["عِلْمًا نَافِعًا","ilmu yang bermanfaat"],["وَرِزْقًا طَيِّبًا","dan rezeki yang halal lagi baik"],["وَعَمَلًا مُتَقَبَّلًا","dan amal ibadah yang diterima"]
+    ]
+  },
+  {
+    id: 14,
+    cat: "3. Keteguhan Hati, Hidayah, dan Ilmu",
+    title: "Perlindungan dari Ilmu Tak Bermanfaat dan Hati Tak Khusyuk",
+    ref: "HR. Muslim",
+    ar: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عِلْمٍ لَا يَنْفَعُ، وَمِنْ قَلْبٍ لَا يَخْشَعُ، وَمِنْ نَفْسٍ لَا تَشْبَعُ، وَمِنْ دَعْوَةٍ لَا يُسْتَجَابُ لَهَا.",
+    latin: "Allaahumma innii a'uudzu bika min 'ilmin laa yanfa', wa min qolbin laa yakhsya', wa min nafsin laa tasyba', wa min da'watin laa yustajaabu lahaa.",
+    indo: "Ya Allah, aku berlindung kepada-Mu dari ilmu yang tidak bermanfaat, dari hati yang tidak khusyuk, dari jiwa yang tidak pernah puas, dan dari doa yang tidak dikabulkan.",
+    wbw: [
+      ["اللَّهُمَّ إِنِّي أَعُوذُ بِكَ","Ya Allah aku berlindung kepada-Mu"],["مِنْ عِلْمٍ لَا يَنْفَعُ","dari ilmu yang tidak bermanfaat"],["وَمِنْ قَلْبٍ لَا يَخْشَعُ","dan dari hati yang tidak khusyuk"],["وَمِنْ نَفْسٍ لَا تَشْبَعُ","dan dari jiwa yang tidak pernah puas"],["وَمِنْ دَعْوَةٍ لَا يُسْتَجَابُ لَهَا","dan dari doa yang tidak dikabulkan"]
+    ]
+  },
+  {
+    id: 15,
+    cat: "4. Pertolongan, Syukur, dan Kemudahan",
+    title: "Pertolongan dalam Beribadah",
+    ref: "HR. Abu Dawud (Shahih)",
+    ar: "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ.",
+    latin: "Allaahumma a'innii 'alaa dzikrika wa syukrika wa husni 'ibaadatik.",
+    indo: "Ya Allah, tolonglah hamba untuk selalu mengingat-Mu, mensyukuri rahmat dan nikmat-Mu, dan memperbaiki amal ibadah hamba kepada-Mu.",
+    wbw: [
+      ["اللَّهُمَّ أَعِنِّي","Ya Allah tolonglah aku"],["عَلَى ذِكْرِكَ","untuk selalu mengingat-Mu"],["وَشُكْرِكَ","dan mensyukuri nikmat-Mu"],["وَحُسْنِ عِبَادَتِكَ","dan memperbagus ibadah kepada-Mu"]
+    ]
+  },
+  {
+    id: 16,
+    cat: "4. Pertolongan, Syukur, dan Kemudahan",
+    title: "Doa Syukur Nikmat",
+    ref: "QS. Al-Ahqaf: 15 & An-Naml: 19",
+    ar: "رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَى وَالِدَيَّ وَأَنْ أَعْمَلَ صَالِحًا تَرْضَاهُ وَأَصْلِحْ لِي فِي ذُرِّيَّتِي ۖ إِنِّي تُبْتُ إِلَيْكَ وَإِنِّي مِنَ الْمُسْلِمِينَ.",
+    latin: "Robbi awzi'nii an asykuro ni'matakal latii an'amta 'alayya wa 'alaa waalidayya wa an a'mala shoolihan tardhoohu wa ashlih lii fii dzurriyyatii innii tubtu ilaika wa innii minal muslimiin.",
+    indo: "Ya Tuhanku, tunjukilah aku untuk mensyukuri nikmat Engkau yang telah Engkau berikan kepadaku dan kepada ibu bapakku dan supaya aku dapat berbuat amal yang saleh yang Engkau ridai; berilah kebaikan kepadaku dengan (memberi kebaikan) kepada anak cucuku. Sesungguhnya aku bertobat kepada Engkau dan sesungguhnya aku termasuk orang-orang yang berserah diri.",
+    wbw: [
+      ["رَبِّ أَوْزِعْنِي","Ya Tuhanku ilhamkanlah aku"],["أَنْ أَشْكُرَ نِعْمَتَكَ","untuk mensyukuri nikmat-Mu"],["الَّتِي أَنْعَمْتَ عَلَيَّ","yang Engkau karuniakan kepadaku"],["وَعَلَى وَالِدَيَّ","dan kepada kedua orang tuaku"],["وَأَنْ أَعْمَلَ صَالِحًا تَرْضَاهُ","dan beramal saleh yang Engkau ridai"],["وَأَصْلِحْ لِي فِي ذُرِّيَّتِي","dan berilah kebaikan pada keturunanku"],["إِنِّي تُبْتُ إِلَيْكَ","sungguh aku bertobat kepada-Mu"],["وَإِنِّي مِنَ الْمُسْلِمِينَ","dan aku termasuk orang berserah diri"]
+    ]
+  },
+  {
+    id: 17,
+    cat: "4. Pertolongan, Syukur, dan Kemudahan",
+    title: "Doa Ashabul Kahfi untuk Kemudahan Urusan",
+    ref: "QS. Al-Kahf: 10",
+    ar: "رَبَّنَا آتِنَا مِنْ لَدُنْكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا.",
+    latin: "Robbanaa aatinaa mil ladunka rohmatan wa hayyi' lanaa min amrinaa rosyadaa.",
+    indo: "Ya Tuhan kami, berikanlah rahmat kepada kami dari sisi-Mu dan sempurnakanlah bagi kami petunjuk yang lurus dalam urusan kami (ini).",
+    wbw: [
+      ["رَبَّنَا آتِنَا","Ya Tuhan kami berikanlah kepada kami"],["مِنْ لَدُنْكَ رَحْمَةً","rahmat dari sisi-Mu"],["وَهَيِّئْ لَنَا","dan siapkanlah bagi kami"],["مِنْ أَمْرِنَا رَشَدًا","petunjuk lurus dalam urusan kami"]
+    ]
+  },
+  {
+    id: 18,
+    cat: "4. Pertolongan, Syukur, dan Kemudahan",
+    title: "Doa Diberi Kemudahan dalam Setiap Masalah",
+    ref: "HR. Ibnu Hibban (Shahih)",
+    ar: "اللَّهُمَّ لاَ سَهْلَ إِلاَّ مَا جَعَلْتَهُ سَهْلاً وَأَنْتَ تَجْعَلُ الحَزْنَ إِذَا شِئْتَ سَهْلاً.",
+    latin: "Allaahumma laa sahla illaa maa ja'altahuu sahlaa, wa anta taj'alul hazna idzaa syi'ta sahlaa.",
+    indo: "Ya Allah, tidak ada kemudahan kecuali apa yang Engkau jadikan mudah. Dan Engkau menjadikan kesedihan/kesulitan jika Engkau kehendaki menjadi mudah.",
+    wbw: [
+      ["اللَّهُمَّ لاَ سَهْلَ","Ya Allah tiada kemudahan"],["إِلاَّ مَا جَعَلْتَهُ سَهْلاً","kecuali apa yang Engkau jadikan mudah"],["وَأَنْتَ تَجْعَلُ الحَزْنَ","dan Engkau menjadikan kesulitan"],["إِذَا شِئْتَ سَهْلاً","jika Engkau kehendaki menjadi mudah"]
+    ]
+  },
+  {
+    id: 20,
+    cat: "5. Perlindungan dari Ujian & Keburukan",
+    title: "Keringanan Beban",
+    ref: "QS. Al-Baqarah: 286",
+    ar: "رَبَّنَا لَا تُؤَاخِذْنَا إِنْ نَسِينَا أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِنْ قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ ۖ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ۚ أَنْتَ مَوْلَانَا فَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ.",
+    latin: "Robbanaa laa tu'aakhidznaa in nasiinaa au akhtho'naa. Robbanaa wa laa tahmil 'alainaa ishron kamaa hamaltahuu 'alal ladziina min qoblinaa. Robbanaa wa laa tuhammilnaa maa laa thooqota lanaa bihii wa'fu 'annaa waghfirlanaa warhamnaa anta maulaanaa fanshurnaa 'alal qoumil kaafiriin.",
+    indo: "Ya Tuhan kami, janganlah Engkau hukum kami jika kami lupa atau melakukan kesalahan. Ya Tuhan kami, janganlah Engkau bebankan kepada kami beban yang berat sebagaimana Engkau bebankan kepada orang-orang sebelum kami. Ya Tuhan kami, janganlah Engkau pikulkan kepada kami apa yang tak sanggup kami memikulnya. Maafkanlah kami; ampunilah kami; dan rahmatilah kami. Engkaulah Pelindung kami, maka tolonglah kami menghadapi orang-orang kafir.",
+    wbw: [
+      ["رَبَّنَا لَا تُؤَاخِذْنَا","Ya Tuhan kami jangan hukum kami"],["إِنْ نَسِينَا أَوْ أَخْطَأْنَا","jika kami lupa atau bersalah"],["وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا","jangan bebankan kami beban berat"],["كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِنْ قَبْلِنَا","sebagaimana Engkau bebankan pada umat sebelum kami"],["وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ","jangan pikulkan apa yang tak sanggup kami pikul"],["وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا","maafkan kami, ampuni kami, rahmati kami"],["أَنْتَ مَوْلَانَا","Engkaulah Pelindung kami"],["فَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ","maka tolonglah kami atas kaum kafir"]
+    ]
+  },
+  {
+    id: 21,
+    cat: "5. Perlindungan dari Ujian & Keburukan",
+    title: "Perlindungan dari Utang, Malas, Kesedihan, dan Tekanan",
+    ref: "HR. Bukhari",
+    ar: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ، وَغَلَبَةِ الرِّجَالِ.",
+    latin: "Allaahumma innii a'uudzu bika minal hammi wal hazani, wal 'ajzi wal kasali, wal bukhli wal jubni, wa dhola'id daini, wa gholabatir rijaal.",
+    indo: "Ya Allah, aku berlindung kepada-Mu dari rasa sedih dan gelisah, dari sifat lemah dan malas, dari sifat kikir dan penakut, dari beban utang dan tekanan orang-orang.",
+    wbw: [
+      ["اللَّهُمَّ إِنِّي أَعُوذُ بِكَ","Ya Allah aku berlindung kepada-Mu"],["مِنَ الْهَمِّ وَالْحَزَنِ","dari gelisah dan kesedihan"],["وَالْعَجْزِ وَالْكَسَلِ","dan dari lemah serta malas"],["وَالْبُخْلِ وَالْجُبْنِ","dan dari kikir serta penakut"],["وَضَلَعِ الدَّيْنِ","dan lilitan beban utang"],["وَغَلَبَةِ الرِّجَالِ","dan penindasan orang-orang"]
+    ]
+  },
+  {
+    id: 22,
+    cat: "5. Perlindungan dari Ujian & Keburukan",
+    title: "Perlindungan dari Hilangnya Nikmat dan Bencana Tiba-Tiba",
+    ref: "HR. Muslim",
+    ar: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ زَوَالِ نِعْمَتِكَ، وَتَحَوُّلِ عَافِيَتِكَ، وَفُجَاءَةِ نِقْمَتِكَ، وَجَمِيعِ سَخَطِكَ.",
+    latin: "Allaahumma innii a'uudzu bika min zawaali ni'matik, wa tahawwuli 'aafiyatik, wa fujaa-ati niqmatik, wa jamii'i sakhotik.",
+    indo: "Ya Allah, sesungguhnya aku berlindung kepada-Mu dari hilangnya kenikmatan yang telah Engkau berikan, dari berubahnya kesehatan yang telah Engkau anugerahkan, dari siksa-Mu yang datang secara tiba-tiba, dan dari segala kemurkaan-Mu.",
+    wbw: [
+      ["اللَّهُمَّ إِنِّي أَعُوذُ بِكَ","Ya Allah aku berlindung kepada-Mu"],["مِنْ زَوَالِ نِعْمَتِكَ","dari hilangnya nikmat-Mu"],["وَتَحَوُّلِ عَافِيَتِكَ","dan berubahnya kesehatan dari-Mu"],["وَفُجَاءَةِ نِقْمَتِكَ","dan datangnya siksa-Mu tiba-tiba"],["وَجَمِيعِ سَخَطِكَ","dan segala bentuk kemurkaan-Mu"]
+    ]
+  },
+  {
+    id: 23,
+    cat: "5. Perlindungan dari Ujian & Keburukan",
+    title: "Perlindungan dari Takdir Buruk dan Musibah Berat",
+    ref: "HR. Bukhari & Muslim",
+    ar: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ جَهْدِ الْبَلاَءِ، وَدَرَكِ الشَّقَاءِ، وَسُوءِ الْقَضَاءِ، وَشَمَاتَةِ الأَعْدَاءِ.",
+    latin: "Allaahumma innii a'uudzu bika min jahdil balaa-i, wa darokisy syaqoo-i, wa suu-il qodhoo-i, wa syamaatatil a'daa'.",
+    indo: "Ya Allah, aku berlindung kepada-Mu dari beratnya musibah, penderitaan yang berat, takdir yang buruk, dan kegembiraan musuh atas musibah yang menimpaku.",
+    wbw: [
+      ["اللَّهُمَّ إِنِّي أَعُوذُ بِكَ","Ya Allah aku berlindung kepada-Mu"],["مِنْ جَهْدِ الْبَلاَءِ","dari beratnya cobaan/musibah"],["وَدَرَكِ الشَّقَاءِ","dan jurang kesengsaraan"],["وَسُوءِ الْقَضَاءِ","dan buruknya ketetapan takdir"],["وَشَمَاتَةِ الأَعْدَاءِ","dan kegembiraan musuh atas derita kami"]
+    ]
+  },
+  {
+    id: 24,
+    cat: "5. Perlindungan dari Ujian & Keburukan",
+    title: "Perlindungan dari Penyakit Berat",
+    ref: "HR. Abu Dawud (Shahih)",
+    ar: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْبَرَصِ، وَالْجُنُونِ، وَالْجُذَامِ، وَمِنْ سَيِّئِ الأَسْقَامِ.",
+    latin: "Alloohumma innii a'uudzu bika minal baroshi wal junuuni wal judzaami wa sayyi-il asqoom.",
+    indo: "Ya Allah, aku berlindung kepada-Mu dari penyakit kulit (belang), gila, lepra, dan dari penyakit yang buruk (mengerikan) lainnya.",
+    wbw: [
+      ["اللَّهُمَّ إِنِّي أَعُوذُ بِكَ","Ya Allah aku berlindung kepada-Mu"],["مِنَ الْبَرَصِ","dari penyakit belang/vitiligo berat"],["وَالْجُنُونِ","dan dari hilangnya akal / gila"],["وَالْجُذَامِ","dan dari penyakit kusta / lepra"],["وَمِنْ سَيِّئِ الأَسْقَامِ","dan dari segala penyakit mengerikan"]
+    ]
+  },
+  {
+    id: 25,
+    cat: "5. Perlindungan dari Ujian & Keburukan",
+    title: "Perlindungan dari Kematian Buruk",
+    ref: "HR. An-Nasa'i (Shahih)",
+    ar: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ التَّرَدِّي وَالْهَدْمِ وَالْغَرَقِ وَالْحَرِيقِ، وَأَعُوذُ بِكَ أَنْ يَتَخَبَّطَنِي الشَّيْطَانُ عِنْدَ الْمَوْتِ، وَأَعُوذُ بِكَ أَنْ أَمُوتَ فِي سَبِيلِكَ مُدْبِرًا، وَأَعُوذُ بِكَ أَنْ أَمُوتَ لَدِيغًا.",
+    latin: "Alloohumma innii a'uudzu bika minat taroddi wal hadmi wal ghoroqi wal hariiqi, wa a'uudzu bika an yatakhobbathonisy syaithoonu 'indal mauti, wa a'uudzu bika an amuuta fii sabiilika mudbiron, wa a'uudzu bika an amuuta ladiigho.",
+    indo: "Ya Allah, sesungguhnya aku berlindung kepada-Mu dari kebinasaan (terjatuh), kehancuran (tertimpa sesuatu), tenggelam, kebakaran, dan aku berlindung kepada-Mu dari dirasuki setan pada saat mati, dan aku berlindung kepada-Mu dari mati dalam keadaan berpaling dari jalan-Mu, dan aku berlindung kepada-Mu dari mati dalam keadaan tersengat.",
+    wbw: [
+      ["مِنَ التَّرَدِّي وَالْهَدْمِ","dari terjatuh dan tertimpa reruntuhan"],["وَالْغَرَقِ وَالْحَرِيقِ","dan tenggelam serta kebakaran"],["أَنْ يَتَخَبَّطَنِي الشَّيْطَانُ","dari dirasuki/diperdaya setan"],["عِنْدَ الْمَوْتِ","ketika sakaratul maut"],["أَنْ أَمُوتَ فِي سَبِيلِكَ مُدْبِرًا","dari mati di jalan-Mu dalam keadaan lari"],["أَنْ أَمُوتَ لَدِيغًا","dari mati karena sengatan binatang berbisa"]
+    ]
+  },
+  {
+    id: 26,
+    cat: "6. Kebaikan Dunia, Rezeki, dan Keluarga",
+    title: "Kecukupan Rezeki Halal",
+    ref: "HR. Tirmidzi (Hasan)",
+    ar: "اللَّهُمَّ اكْفِنِي بِحَلالِكَ عَنْ حَرَامِكَ وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ.",
+    latin: "Allahummak finii bihalaalika 'an haroomika waghninii bi fadhlika 'amman siwaaka.",
+    indo: "Ya Allah, cukupilah aku dengan rezeki yang Engkau halalkan sehingga aku tidak butuh dengan yang Engkau haramkan. Penuhi kebutuhanku dengan kemurahan-Mu, sehingga aku tidak butuh kepada selain-Mu.",
+    wbw: [
+      ["اللَّهُمَّ اكْفِنِي","Ya Allah cukupilah aku"],["بِحَلالِكَ عَنْ حَرَامِكَ","dengan rezeki halal-Mu dari yang haram"],["وَأَغْنِنِي بِفَضْلِكَ","dan kayakanlah aku dengan karunia-Mu"],["عَمَّنْ سِوَاكَ","sehingga tak bergantung pada selain-Mu"]
+    ]
+  },
+  {
+    id: 27,
+    cat: "6. Kebaikan Dunia, Rezeki, dan Keluarga",
+    title: "Keluarga Sakinah dan Keturunan Shalih",
+    ref: "QS. Al-Furqan: 74",
+    ar: "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا.",
+    latin: "Robbanaa hab lanaa min azwaajinaa wa dzurriyyatinaa qurrota a'yuniw waj'alnaa lil muttaqiina imaamaa.",
+    indo: "Ya Tuhan kami, anugerahkanlah kepada kami pasangan kami dan keturunan kami sebagai penyejuk hati, dan jadikanlah kami imam (pemimpin) bagi orang-orang yang bertakwa.",
+    wbw: [
+      ["رَبَّنَا هَبْ لَنَا","Ya Tuhan kami anugerahkanlah kepada kami"],["مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا","dari pasangan dan keturunan kami"],["قُرَّةَ أَعْيُنٍ","penyejuk pandangan mata / hati"],["وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا","dan jadikan kami pemimpin bagi orang bertakwa"]
+    ]
+  },
+  {
+    id: 28,
+    cat: "6. Kebaikan Dunia, Rezeki, dan Keluarga",
+    title: "Doa Memohon Keturunan yang Saleh",
+    ref: "QS. Ali 'Imran: 38",
+    ar: "رَبِّ هَبْ لِي مِنْ لَدُنْكَ ذُرِّيَّةً طَيِّبَةً ۖ إِنَّكَ سَمِيعُ الدُّعَاءِ.",
+    latin: "Robbi hab lii mil ladunka dzurriyyatan thoyyibatan innaka samii'ud du'aa'.",
+    indo: "Ya Tuhanku, berilah aku keturunan yang baik dari sisi-Mu. Sesungguhnya Engkau Maha Mendengar doa.",
+    wbw: [
+      ["رَبِّ هَبْ لِي","Ya Tuhanku berilah aku"],["مِنْ لَدُنْكَ","dari sisi-Mu"],["ذُرِّيَّةً طَيِّبَةً","keturunan yang baik lagi saleh"],["إِنَّكَ سَمِيعُ الدُّعَاءِ","sungguh Engkau Maha Mendengar doa"]
+    ]
+  },
+  {
+    id: 29,
+    cat: "6. Kebaikan Dunia, Rezeki, dan Keluarga",
+    title: "Keselamatan Agama, Fisik, Ilmu, dan Rezeki",
+    ref: "Doa Selamat Populer",
+    ar: "اَللّٰهُمَّ اِنَّا نَسْئَلُكَ سَلَامَةً فِى الدِّيْنِ، وَعَافِيَةً فِى الْجَسَدِ، وَزِيَادَةً فِى الْعِلْمِ، وَبَرَكَةً فِى الرِّزْقِ، وَتَوْبَةً قَبْلَ الْمَوْتِ، وَرَحْمَةً عِنْدَ الْمَوْتِ، وَمَغْفِرَةً بَعْدَ الْمَوْتِ. اَللّٰهُمَّ هَوِّنْ عَلَيْنَا فِىْ سَكَرَاتِ الْمَوْتِ، وَالنَّجَاةَ مِنَ النَّارِ، وَالْعَفْوَ عِنْدَ الْحِسَابِ.",
+    latin: "Allaahumma innaa nas-aluka salaamatan fid diini, wa 'aafiyatan fil jasadi, wa ziyaadatan fil 'ilmi, wa barokatan fir rizqi, wa taubatan qoblal mauti, wa rohmatan 'indal mauti, wa maghfirotan ba'dal mauti. Allaahumma hawwin 'alainaa fii sakarootil mauti, wan najaata minan naari, wal 'afwa 'indal hisaab.",
+    indo: "Ya Allah, permohonan kami kepada-Mu semoga kami mendapat keselamatan agama, kesehatan jasmani, bertambahnya ilmu, keberkahan dalam rezeki, tobat sebelum mati, mendapatkan rahmat ketika mati, dan memperoleh ampunan setelah mati. Ya Allah, mudahkanlah (ringankanlah) sakaratul maut kami, bebaskanlah kami dari azab neraka, dan perolehkan ampunan ketika dihisab.",
+    wbw: [
+      ["سَلَامَةً فِى الدِّيْنِ","keselamatan dalam agama"],["وَعَافِيَةً فِى الْجَسَدِ","dan kesehatan pada jasmani"],["وَزِيَادَةً فِى الْعِلْمِ","dan bertambahnya ilmu"],["وَبَرَكَةً فِى الرِّزْقِ","dan keberkahan dalam rezeki"],["وَتَوْبَةً قَبْلَ الْمَوْتِ","dan tobat sebelum wafat"],["وَرَحْمَةً عِنْدَ الْمَوْتِ","dan rahmat ketika wafat"],["وَمَغْفِرَةً بَعْدَ الْمَوْتِ","dan ampunan sesudah wafat"],["هَوِّنْ عَلَيْنَا فِىْ سَكَرَاتِ الْمَوْتِ","ringankanlah kami dalam sakaratul maut"],["وَالنَّجَاةَ مِنَ النَّارِ","dan keselamatan dari api neraka"],["وَالْعَفْوَ عِنْدَ الْحِسَابِ","dan pemaafan ketika hisab"]
+    ]
+  },
+  {
+    id: 30,
+    cat: "7. Kebaikan Akhirat, Surga, & Husnul Khatimah",
+    title: "Doa Meminta Segala Kebaikan",
+    ref: "HR. Ibnu Majah (Shahih)",
+    ar: "اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنَ الخَيْرِ كُلِّهِ عَاجِلِهِ وَآجِلِهِ، مَا عَلِمْتُ مِنْهُ وَمَا لَمْ أَعْلَمْ، وَأَعُوْذُ بِكَ مِنَ الشَّرِّ كُلِّهِ عَاجِلِهِ وَآجِلِهِ، مَا عَلِمْتُ مِنْهُ وَمَا لَمْ أَعْلَمْ، اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ خَيْرِ مَا سَأَلَكَ عَبْدُكَ وَنَبِيُّكَ، وَأَعُوْذُ بِكَ مِنْ شَرِّ مَا عَاذَ بِهِ عَبْدُكَ وَنَبِيُّكَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الجَنَّةَ وَمَا قَرَّبَ إِلَيْهَا مِنْ قَوْلٍ أَوْ عَمَلٍ، وَأَعُوْذُ بِكَ مِنَ النَّارِ وَمَا قَرَّبَ إِلَيْهَا مِنْ قَوْلٍ أَوْ عَمَلٍ، وَأَسْأَلُكَ أَنْ تَجْعَلَ كُلَّ قَضَاءٍ قَضَيْتَهُ لِي خَيْرًا.",
+    latin: "Allohumma innii as-aluka minal khoiri kullihi 'aajilih wa aajilih, maa 'alimtu minhu wa maa lam a'lam. Wa a'udzu bika minasy syarri kullihi 'aajilih wa aajilih maa 'alimtu minhu wa maa lam a'lam. Allohumma innii as-aluka min khoiri maa sa-alaka 'abduka wa nabiyyuk. Wa a'udzu bika min syarri maa 'aadza bihi 'abduka wa nabiyyuk. Allohumma innii as-alukal jannah wa maa qorroba ilaihaa min qoulin aw 'amal. Wa a'udzu bika minan naari wa maa qorroba ilaihaa min qoulin aw 'amal. Wa as-aluka an taj'ala kulla qodhoo-in qodhoitahu lii khoiroo.",
+    indo: "Ya Allah, aku memohon kepada-Mu semua kebaikan yang disegerakan maupun yang ditunda, apa yang aku ketahui maupun tidak aku ketahui. Aku berlindung kepada-Mu dari semua keburukan, baik yang disegerakan maupun yang ditunda, yang aku ketahui maupun yang tidak. Ya Allah, sungguh aku memohon kepada-Mu kebaikan apa yang diminta oleh hamba dan Nabi-Mu dan aku berlindung kepada-Mu dari apa yang diminta perlindungan oleh hamba dan Nabi-Mu. Ya Allah, aku memohon kepada-Mu surga dan apa yang mendekatkannya baik ucapan maupun perbuatan. Dan aku berlindung dari neraka dan apa yang mendekatkannya baik ucapan atau perbuatan. Dan aku memohon kepada-Mu agar Engkau jadikan semua takdir yang Engkau tentukan baik untukku.",
+    wbw: [
+      ["مِنَ الخَيْرِ كُلِّهِ","dari segala kebaikan seluruhnya"],["عَاجِلِهِ وَآجِلِهِ","yang cepat maupun yang tertunda"],["مَا عَلِمْتُ مِنْهُ وَمَا لَمْ أَعْلَمْ","yang kuketahui maupun yang tidak kuketahui"],["وَمَا قَرَّبَ إِلَيْهَا مِنْ قَوْلٍ أَوْ عَمَلٍ","dan apa yang mendekatkan padanya dari ucapan/amal"],["أَنْ تَجْعَلَ كُلَّ قَضَاءٍ قَضَيْتَهُ لِي خَيْرًا","agar Engkau jadikan setiap takdir-Mu bagiku kebaikan"]
+    ]
+  },
+  {
+    id: 31,
+    cat: "7. Kebaikan Akhirat, Surga, & Husnul Khatimah",
+    title: "Doa Sapu Jagat",
+    ref: "QS. Al-Baqarah: 201",
+    ar: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ.",
+    latin: "Robbanaa aatinaa fid dunyaa hasanataw wa fil aakhiroti hasanataw wa qinaa 'adzaaban naar.",
+    indo: "Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan lindungilah kami dari azab neraka.",
+    wbw: [
+      ["رَبَّنَا آتِنَا","Ya Tuhan kami berilah kami"],["فِي الدُّنْيَا حَسَنَةً","di dunia kebaikan"],["وَفِي الْآخِرَةِ حَسَنَةً","dan di akhirat kebaikan"],["وَقِنَا عَذَابَ النَّارِ","dan lindungilah kami dari siksa neraka"]
+    ]
+  },
+  {
+    id: 32,
+    cat: "7. Kebaikan Akhirat, Surga, & Husnul Khatimah",
+    title: "Meminta Akhir yang Baik / Husnul Khatimah",
+    ref: "HR. Ahmad",
+    ar: "اللَّهُمَّ أَحْسِنْ عَاقِبَتَنَا فِي الْأُمُورِ كُلِّهَا، وَأَجِرْنَا مِنْ خِزْيِ الدُّنْيَا وَعَذَابِ الْآخِرَةِ.",
+    latin: "Allaahumma ahsin 'aaqibatanaa fil umuuri kullihaa, wa ajirnaa min khizyid dunya wa 'adzaabil aakhiroh.",
+    indo: "Ya Allah, jadikan segala urusan kami berakhir dengan baik dan lindungilah kami dari kehinaan dunia dan azab akhirat.",
+    wbw: [
+      ["اللَّهُمَّ أَحْسِنْ عَاقِبَتَنَا","Ya Allah baguskanlah akhir kesudahan kami"],["فِي الْأُمُورِ كُلِّهَا","dalam segala urusan seluruhnya"],["وَأَجِرْنَا مِنْ خِزْيِ الدُّنْيَا","dan lindungilah kami dari kehinaan dunia"],["وَعَذَابِ الْآخِرَةِ","dan dari azab akhirat"]
+    ]
+  },
+  {
+    id: 33,
+    cat: "8. Penutup, Penerimaan Amal, dan Salam",
+    title: "Istiqomah Mendirikan Sholat",
+    ref: "QS. Ibrahim: 40",
+    ar: "رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِنْ ذُرِّيَّتِي ۚ رَبَّنَا وَتَقَبَّلْ دُعَاءِ.",
+    latin: "Robbij'alnii muqiimash sholaati wa min dzurriyyatii robbanaa wa taqobbal du'aa-i.",
+    indo: "Ya Tuhanku, jadikanlah aku dan anak cucuku orang-orang yang tetap mendirikan shalat. Ya Tuhan kami, perkenankanlah doaku.",
+    wbw: [
+      ["رَبِّ اجْعَلْنِي","Ya Tuhanku jadikanlah aku"],["مُقِيمَ الصَّلَاةِ","orang yang tetap mendirikan shalat"],["وَمِنْ ذُرِّيَّتِي","dan juga dari anak keturunanku"],["رَبَّنَا وَتَقَبَّلْ دُعَاءِ","Ya Tuhan kami perkenankanlah doaku"]
+    ]
+  },
+  {
+    id: 34,
+    cat: "8. Penutup, Penerimaan Amal, dan Salam",
+    title: "Agar Amal Ibadah Diterima",
+    ref: "Doa Penutup Ibadah",
+    ar: "رَبَّنَا تَقَبَّلْ مِنَّا صَلَاتَنَا وَصِيَامَنَا وَرُكُوعَنَا وَسُجُودَنَا وَقُعُودَنَا وَتَضَرُّعَنَا وَتَخَشُّعَنَا وَتَعَبُّدَنَا وَتَمِّمْ تَقْصِيرَنَا يَا أَللَّهُ يَا رَبَّ الْعَالَمِينَ.",
+    latin: "Robbanaa taqobbal minnaa sholaatanaa wa shiyaamanaa wa rukuu'anaa wa sujuudanaa wa qu'uudanaa wa tadharru'anaa wa takhasysyu'anaa wa ta'abbudanaa wa tammim taqshiironaa yaa Allaah yaa robbal 'aalamiin.",
+    indo: "Ya Allah Ya Tuhan kami, terimalah shalat kami, puasa kami, ruku' kami, sujud kami, duduk kami, kerendahan hati kami, khusyuk kami, pengabdian kami, dan sempurnakanlah segala kekhilafan/kelalaian kami dalam menunaikan kewajiban, Ya Allah, Tuhan seluruh alam.",
+    wbw: [
+      ["رَبَّنَا تَقَبَّلْ مِنَّا","Ya Tuhan kami terimalah dari kami"],["صَلَاتَنَا وَصِيَامَنَا","shalat kami dan puasa kami"],["وَرُكُوعَنَا وَسُجُودَنَا","dan ruku' kami serta sujud kami"],["وَقُعُودَنَا وَتَضَرُّعَنَا","dan duduk kami serta kerendahan hati kami"],["وَتَخَشُّعَنَا وَتَعَبُّدَنَا","dan kekhusyukan serta pengabdian kami"],["وَتَمِّمْ تَقْصِيرَنَا","dan sempurnakanlah kekurangan kami"],["يَا أَللَّهُ يَا رَبَّ الْعَالَمِينَ","Ya Allah Tuhan semesta alam"]
+    ]
+  },
+  {
+    id: 35,
+    cat: "8. Penutup, Penerimaan Amal, dan Salam",
+    title: "Doa Masuk Surga dan Penutup Majelis/Doa",
+    ref: "QS. As-Saffat: 180-182",
+    ar: "وَأَدْخِلْنَا الْجَنَّةَ مَعَ الْأَبْرَارِ، يَا عَزِيزُ يَا غَفَّارُ يَا رَبَّ الْعَالَمِينَ. سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ، وَسَلَامٌ عَلَى الْمُرْسَلِينَ، وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ.",
+    latin: "Wa adkhilnal jannata ma'al abroor, yaa 'aziizu yaa ghoffaaru yaa robbal 'aalamiin. Subhaana robbika robbil 'izzati 'ammaa yashifuun, wa salaamun 'alal mursaliin, wal hamdulillaahi robbil 'aalamiin.",
+    indo: "Dan masukkanlah kami ke dalam surga bersama orang-orang yang berbuat baik, Wahai Tuhan Yang Maha Mulia, Maha Pengampun, dan Tuhan yang menguasai seluruh alam. Maha Suci Tuhanmu, Tuhan Yang Maha Perkasa dari sifat yang mereka katakan. Dan selamat sejahtera bagi para rasul, dan segala puji bagi Allah Tuhan seluruh alam.",
+    wbw: [
+      ["وَأَدْخِلْنَا الْجَنَّةَ","Dan masukkanlah kami ke dalam surga"],["مَعَ الْأَبْرَارِ","bersama orang-orang yang berbuat baik"],["يَا عَزِيزُ يَا غَفَّارُ","Wahai Yang Maha Mulia lagi Maha Pengampun"],["سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ","Maha Suci Tuhanmu Pemilik keperkasaan"],["عَمَّا يَصِفُونَ","dari apa yang mereka sifatkan"],["وَسَلَامٌ عَلَى الْمُرْسَلِينَ","dan kesejahteraan atas para rasul"],["وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ","dan segala puji bagi Allah Tuhan semesta alam"]
+    ]
+  }
+];
+
+let state = {
+  mode: 'khusyuk',
+  khusyukIdx: 0,
+  khusyukFavOnly: false,
+  fontSize: Number(localStorage.getItem('munajat_fontSize')) || 30,
+  showWbw: JSON.parse(localStorage.getItem('munajat_showWbw') || 'false'),
+  showLatin: JSON.parse(localStorage.getItem('munajat_showLatin') || 'true'),
+  showIndo: JSON.parse(localStorage.getItem('munajat_showIndo') || 'true'),
+  dark: JSON.parse(localStorage.getItem('munajat_dark') || 'false'),
+  favs: JSON.parse(localStorage.getItem('munajat_favs') || '[]'),
+  counts: JSON.parse(localStorage.getItem('munajat_counts') || '{}'),
+  search: '',
+  cat: 'Semua'
+};
+
+function savePrefs() {
+  localStorage.setItem('munajat_fontSize', state.fontSize);
+  localStorage.setItem('munajat_showWbw', JSON.stringify(state.showWbw));
+  localStorage.setItem('munajat_showLatin', JSON.stringify(state.showLatin));
+  localStorage.setItem('munajat_showIndo', JSON.stringify(state.showIndo));
+  localStorage.setItem('munajat_dark', JSON.stringify(state.dark));
+  localStorage.setItem('munajat_favs', JSON.stringify(state.favs));
+  localStorage.setItem('munajat_counts', JSON.stringify(state.counts));
+}
+
+function applyThemeAndFont() {
+  document.body.classList.toggle('dark', state.dark);
+  document.getElementById('btnTheme').textContent = state.dark ? '☀️' : '🌙';
+  document.documentElement.style.setProperty('--arabic-size', state.fontSize + 'px');
+  document.getElementById('fontSizeLabel').textContent = state.fontSize + 'px';
+  document.getElementById('fontSlider').value = state.fontSize;
+  document.getElementById('favCount').textContent = state.favs.length;
+
+  ['showWbw', 'showLatin', 'showIndo'].forEach(k => {
+    const el = document.getElementById('opt-' + k);
+    if (el) el.classList.toggle('btn-active', state[k]);
+  });
+  document.getElementById('btnWbwTop').classList.toggle('btn-active', state.showWbw);
+}
+
+function changeFontSize(delta) {
+  setFontSize(Math.min(52, Math.max(22, state.fontSize + delta)));
+}
+
+function setFontSize(size) {
+  state.fontSize = size;
+  savePrefs();
+  applyThemeAndFont();
+}
+
+function toggleOption(key) {
+  state[key] = !state[key];
+  savePrefs();
+  applyThemeAndFont();
+  render();
+}
+
+function toggleTheme() {
+  state.dark = !state.dark;
+  savePrefs();
+  applyThemeAndFont();
+}
+
+function toggleSettings() {
+  document.getElementById('settingsPanel').classList.toggle('open');
+}
+
+function setMode(mode) {
+  state.mode = mode;
+  ['khusyuk', 'all', 'fav'].forEach(m => {
+    document.getElementById('tab-' + m).classList.toggle('active', m === mode);
+  });
+  render();
+}
+
+function toggleFav(id) {
+  if (state.favs.includes(id)) {
+    state.favs = state.favs.filter(x => x !== id);
+  } else {
+    state.favs.push(id);
+  }
+  savePrefs();
+  applyThemeAndFont();
+  render();
+}
+
+function incCount(id) {
+  state.counts[id] = (state.counts[id] || 0) + 1;
+  savePrefs();
+  render();
+}
+
+function resetCount(id) {
+  state.counts[id] = 0;
+  savePrefs();
+  render();
+}
+
+function copyPrayer(id) {
+  const p = PRAYERS.find(x => x.id === id);
+  if (!p) return;
+  const text = `${p.title} (${p.ref})\n\n${p.ar}\n\n${p.latin}\n\nArtinya: "${p.indo}"`;
+  navigator.clipboard.writeText(text).then(() => showToast('Doa berhasil disalin'));
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+function renderCard(p, displayIndex, totalCount) {
+  const isFav = state.favs.includes(p.id);
+  const cnt = state.counts[p.id] || 0;
+  const wbwHtml = state.showWbw && p.wbw ? `
+    <div class="wbw-container">
+      ${p.wbw.map(([ar, id]) => `
+        <div class="wbw-item">
+          <div class="wbw-ar">${ar}</div>
+          <div class="wbw-id">${id}</div>
+        </div>
+      `).join('')}
+    </div>
+  ` : '';
+
+  return `
+    <article class="prayer-card">
+      <div class="card-top">
+        <div>
+          <span class="badge-num">${displayIndex ? `${displayIndex}/${totalCount}` : `#${p.id}`}</span>
+          <h2 class="prayer-title">${p.title}</h2>
+          <div class="prayer-cat">${p.cat} • ${p.ref}</div>
+        </div>
+        <div class="card-actions">
+          <button class="btn ${isFav ? 'btn-active' : ''}" onclick="toggleFav(${p.id})" title="Simpan Favorit">${isFav ? '⭐' : '☆'}</button>
+          <button class="btn" onclick="copyPrayer(${p.id})" title="Salin Doa">📋</button>
+        </div>
+      </div>
+
+      <div class="arabic-text">${p.ar}</div>
+      ${wbwHtml}
+      ${state.showLatin ? `<div class="latin-text">${p.latin}</div>` : ''}
+      ${state.showIndo ? `<div class="indo-text"><strong>Artinya:</strong> "${p.indo}"</div>` : ''}
+
+      <div class="card-footer">
+        <div class="tasbih-box">
+          <span>📿 Dibaca: <strong>${cnt}×</strong></span>
+          <button class="btn btn-primary" style="padding:4px 10px;" onclick="incCount(${p.id})">+1</button>
+          ${cnt > 0 ? `<button class="btn" style="padding:4px 8px;" onclick="resetCount(${p.id})">Reset</button>` : ''}
+        </div>
+        <span style="font-size:0.75rem; color:var(--text-muted);">${p.ref}</span>
+      </div>
+    </article>
+  `;
+}
+
+function render() {
+  const root = document.getElementById('appContainer');
+
+  if (state.mode === 'khusyuk') {
+    const pool = state.khusyukFavOnly ? PRAYERS.filter(p => state.favs.includes(p.id)) : PRAYERS;
+    if (pool.length === 0) {
+      root.innerHTML = `
+        <div class="prayer-card" style="text-align:center; padding:36px 20px;">
+          <p style="margin-bottom:12px;">Belum ada doa favorit yang dipilih untuk Mode Khusyuk.</p>
+          <button class="btn btn-primary" onclick="state.khusyukFavOnly=false; render();">Tampilkan Semua 34 Doa</button>
+        </div>`;
+      return;
+    }
+    if (state.khusyukIdx >= pool.length) state.khusyukIdx = 0;
+    const current = pool[state.khusyukIdx];
+    const pct = Math.round(((state.khusyukIdx + 1) / pool.length) * 100);
+
+    const groups = {};
+    pool.forEach((item, idx) => {
+      if (!groups[item.cat]) groups[item.cat] = [];
+      groups[item.cat].push({ item, idx });
+    });
+
+    const optionsHtml = Object.entries(groups).map(([cat, items]) => `
+      <optgroup label="${cat}">
+        ${items.map(({ item, idx }) => `<option value="${idx}" ${idx === state.khusyukIdx ? 'selected' : ''}>${idx + 1}. ${item.title}</option>`).join('')}
+      </optgroup>
+    `).join('');
+
+    root.innerHTML = `
+      <div class="khusyuk-controls">
+        <select class="khusyuk-select" onchange="state.khusyukIdx=Number(this.value); render();">${optionsHtml}</select>
+        <button class="btn ${state.khusyukFavOnly ? 'btn-active' : ''}" onclick="state.khusyukFavOnly=!state.khusyukFavOnly; state.khusyukIdx=0; render();">
+          ${state.khusyukFavOnly ? '⭐ Hanya Favorit' : '📚 Semua (34)'}
+        </button>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+      ${renderCard(current, state.khusyukIdx + 1, pool.length)}
+      <div class="khusyuk-nav">
+        <button class="btn" ${state.khusyukIdx === 0 ? 'disabled style="opacity:0.45"' : ''} onclick="state.khusyukIdx--; render(); window.scrollTo({top:0,behavior:'smooth'});">← Sebelumnya</button>
+        <button class="btn btn-primary" onclick="state.khusyukIdx = (state.khusyukIdx + 1) % ${pool.length}; render(); window.scrollTo({top:0,behavior:'smooth'});">Berikutnya →</button>
+      </div>
+    `;
+    return;
+  }
+
+  const cats = ['Semua', ...new Set(PRAYERS.map(p => p.cat))];
+  let list = state.mode === 'fav' ? PRAYERS.filter(p => state.favs.includes(p.id)) : PRAYERS;
+  if (state.cat !== 'Semua') list = list.filter(p => p.cat === state.cat);
+  if (state.search.trim()) {
+    const q = state.search.toLowerCase();
+    list = list.filter(p =>
+      p.title.toLowerCase().includes(q) ||
+      p.latin.toLowerCase().includes(q) ||
+      p.indo.toLowerCase().includes(q) ||
+      p.cat.toLowerCase().includes(q)
+    );
+  }
+
+  root.innerHTML = `
+    <div class="search-bar">
+      <input class="search-input" type="search" placeholder="Cari judul doa, arti, atau kata kunci..." value="${state.search}" oninput="state.search=this.value; render();" />
+    </div>
+    <div class="cat-pills">
+      ${cats.map(c => `<button class="cat-pill ${state.cat === c ? 'active' : ''}" onclick="state.cat='${c.replace(/'/g, "\\'")}'; render();">${c}</button>`).join('')}
+    </div>
+    ${list.length ? list.map(p => renderCard(p)).join('') : '<div class="prayer-card" style="text-align:center;">Tidak ada doa yang sesuai filter.</div>'}
+  `;
+}
+
+document.addEventListener('keydown', e => {
+  if (state.mode !== 'khusyuk' || e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+  const pool = state.khusyukFavOnly ? PRAYERS.filter(p => state.favs.includes(p.id)) : PRAYERS;
+  if (!pool.length) return;
+  if (e.key === 'ArrowRight') { state.khusyukIdx = (state.khusyukIdx + 1) % pool.length; render(); }
+  if (e.key === 'ArrowLeft' && state.khusyukIdx > 0) { state.khusyukIdx--; render(); }
+});
+
+/* PWA Dynamic Manifest, Icons & Offline Service Worker */
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+});
+
+function handleInstallClick() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+  } else {
+    document.getElementById('installModal').classList.add('open');
+  }
+}
+
+function closeInstallModal() {
+  document.getElementById('installModal').classList.remove('open');
+}
+
+(function initPwa() {
+  function makeIcon(size) {
+    const c = document.createElement('canvas');
+    c.width = size; c.height = size;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#065f46';
+    ctx.fillRect(0, 0, size, size);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `bold ${Math.round(size * 0.52)}px serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('☪', size / 2, size / 2 + size * 0.03);
+    return c.toDataURL('image/png');
+  }
+
+  const manifest = {
+    name: "Munajat Doa - Panduan Doa Lengkap",
+    short_name: "Munajat Doa",
+    start_url: "./",
+    display: "standalone",
+    orientation: "portrait",
+    background_color: "#f8f6f0",
+    theme_color: "#065f46",
+    icons: [
+      { src: makeIcon(192), sizes: "192x192", type: "image/png" },
+      { src: makeIcon(512), sizes: "512x512", type: "image/png" }
+    ]
+  };
+  const mBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+  const mLink = document.createElement('link');
+  mLink.rel = 'manifest';
+  mLink.href = URL.createObjectURL(mBlob);
+  document.head.appendChild(mLink);
+
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    const swCode = `
+      const CACHE = 'munajat-doa-v1';
+      self.addEventListener('install', e => {
+        e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./'])));
+        self.skipWaiting();
+      });
+      self.addEventListener('fetch', e => {
+        e.respondWith(
+          caches.match(e.request).then(res => res || fetch(e.request).then(netRes => {
+            const copy = netRes.clone();
+            caches.open(CACHE).then(c => c.put(e.request, copy));
+            return netRes;
+          }).catch(() => caches.match('./')))
+        );
+      });
+    `;
+    const swUrl = URL.createObjectURL(new Blob([swCode], { type: 'application/javascript' }));
+    navigator.serviceWorker.register(swUrl).catch(() => {});
+  }
+})();
+
+applyThemeAndFont();
+render();
+</script>
+</body>
+</html>
