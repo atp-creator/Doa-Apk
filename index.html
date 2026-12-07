@@ -44,6 +44,11 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
@@ -66,66 +71,102 @@
     .header-inner {
       max-width: 920px;
       margin: 0 auto;
-      padding: 12px 16px;
+      padding: 10px 14px;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .header-top-row {
+      display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      width: 100%;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
     }
 
     .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      border-radius: 10px;
       background: linear-gradient(135deg, #065f46, #047857);
       color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 700;
       box-shadow: 0 3px 10px rgba(6, 95, 70, 0.25);
     }
 
     .brand h1 {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 700;
       letter-spacing: -0.01em;
+      line-height: 1.2;
     }
 
     .brand p {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
+      line-height: 1.2;
     }
 
-    .toolbar {
+    .header-quick-actions {
       display: flex;
       align-items: center;
       gap: 6px;
-      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      width: 100%;
+    }
+
+    @media (min-width: 680px) {
+      .header-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .header-top-row {
+        width: auto;
+        flex: 1;
+      }
+      .toolbar {
+        width: auto;
+        display: flex;
+        align-items: center;
+      }
     }
 
     .btn {
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      padding: 7px 11px;
+      padding: 7px 10px;
       border-radius: 10px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      justify-content: center;
+      gap: 4px;
       transition: all 0.15s ease;
       font-family: inherit;
+      white-space: nowrap;
     }
 
     .btn:hover {
@@ -151,8 +192,8 @@
     /* Mode Switcher Bar */
     .mode-bar {
       max-width: 920px;
-      margin: 14px auto 0;
-      padding: 0 16px;
+      margin: 12px auto 0;
+      padding: 0 14px;
     }
 
     .mode-tabs {
@@ -160,7 +201,7 @@
       grid-template-columns: repeat(3, 1fr);
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 13px;
       padding: 4px;
       gap: 4px;
       box-shadow: var(--shadow);
@@ -170,13 +211,18 @@
       border: none;
       background: transparent;
       color: var(--text-muted);
-      padding: 9px 10px;
-      border-radius: 10px;
-      font-size: 0.83rem;
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
       font-family: inherit;
       transition: all 0.18s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
     }
 
     .mode-tab.active {
@@ -187,8 +233,8 @@
     /* Settings Drawer */
     .settings-panel {
       max-width: 920px;
-      margin: 12px auto 0;
-      padding: 0 16px;
+      margin: 10px auto 0;
+      padding: 0 14px;
       display: none;
     }
 
@@ -200,10 +246,10 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 16px;
+      padding: 14px;
       box-shadow: var(--shadow);
       display: grid;
-      gap: 14px;
+      gap: 12px;
     }
 
     .setting-row {
@@ -211,11 +257,11 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .setting-label {
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       font-weight: 600;
     }
 
@@ -228,14 +274,14 @@
 
     input[type="range"] {
       accent-color: var(--primary);
-      width: 140px;
+      width: 130px;
     }
 
     /* Main Container */
     main {
       max-width: 920px;
-      margin: 16px auto 64px;
-      padding: 0 16px;
+      margin: 12px auto 64px;
+      padding: 0 14px;
     }
 
     /* Arabic Typography */
@@ -249,7 +295,8 @@
       color: var(--text);
       font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
       text-rendering: optimizeLegibility;
-      padding: 12px 4px;
+      padding: 10px 2px;
+      overflow-wrap: break-word;
     }
 
     /* Word-by-Word Grid */
@@ -259,7 +306,7 @@
       direction: rtl;
       gap: 8px;
       margin: 12px 0;
-      padding: 12px;
+      padding: 10px;
       background: var(--surface-alt);
       border-radius: 12px;
       border: 1px solid var(--border);
@@ -269,9 +316,9 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 6px 10px;
+      padding: 6px 9px;
       text-align: center;
-      min-width: 68px;
+      min-width: 64px;
       flex: 0 1 auto;
     }
 
@@ -284,7 +331,7 @@
     }
 
     .wbw-id {
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
       direction: ltr;
       margin-top: 2px;
@@ -295,10 +342,11 @@
     .prayer-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
-      margin-bottom: 16px;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
       box-shadow: var(--shadow);
+      width: 100%;
     }
 
     .card-top {
@@ -306,9 +354,14 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       border-bottom: 1px dashed var(--border);
-      padding-bottom: 12px;
+      padding-bottom: 10px;
+    }
+
+    .card-title-wrap {
+      min-width: 0;
+      flex: 1;
     }
 
     .badge-num {
@@ -316,24 +369,26 @@
       align-items: center;
       justify-content: center;
       min-width: 28px;
-      height: 28px;
-      padding: 0 8px;
-      border-radius: 8px;
+      height: 24px;
+      padding: 0 7px;
+      border-radius: 7px;
       background: var(--primary-light);
       color: var(--primary);
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      margin-right: 8px;
+      margin-right: 6px;
+      vertical-align: middle;
     }
 
     .prayer-title {
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: 700;
       display: inline;
+      vertical-align: middle;
     }
 
     .prayer-cat {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       color: var(--accent);
       font-weight: 600;
       margin-top: 4px;
@@ -347,7 +402,7 @@
     }
 
     .latin-text {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-style: italic;
       color: var(--primary);
       margin-top: 10px;
@@ -355,18 +410,18 @@
     }
 
     .indo-text {
-      font-size: 0.93rem;
+      font-size: 0.9rem;
       color: var(--text-muted);
       margin-top: 10px;
       line-height: 1.7;
       background: var(--surface-alt);
-      padding: 12px 14px;
+      padding: 12px;
       border-radius: 12px;
     }
 
     .card-footer {
       margin-top: 14px;
-      padding-top: 12px;
+      padding-top: 10px;
       border-top: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
@@ -382,34 +437,44 @@
       background: var(--surface-alt);
       padding: 5px 10px;
       border-radius: 10px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
     }
 
-    /* Mode Khusyuk */
+    /* Mode Khusyuk — FIXED RESPONSIVE CONTROLS */
     .khusyuk-controls {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 8px;
+      margin-bottom: 12px;
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 12px 14px;
+      padding: 10px;
       border-radius: 14px;
+      width: 100%;
     }
 
     .khusyuk-select {
-      flex: 1 1 240px;
-      padding: 8px 10px;
+      flex: 1 1 auto;
+      min-width: 0;
+      width: 100%;
+      max-width: 100%;
+      padding: 9px 10px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface-alt);
       color: var(--text);
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .khusyuk-filter-btn {
+      flex-shrink: 0;
+      padding: 9px 10px;
     }
 
     .progress-track {
@@ -418,7 +483,7 @@
       background: var(--surface-alt);
       border-radius: 99px;
       overflow: hidden;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .progress-fill {
@@ -431,32 +496,31 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-top: 16px;
+      margin-top: 14px;
     }
 
     .khusyuk-nav .btn {
       justify-content: center;
-      padding: 13px;
-      font-size: 0.9rem;
+      padding: 12px;
+      font-size: 0.88rem;
     }
 
     /* List Filter */
     .search-bar {
       display: flex;
-      flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .search-input {
-      flex: 1 1 220px;
+      width: 100%;
       padding: 10px 14px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     .cat-pills {
@@ -464,7 +528,8 @@
       gap: 6px;
       overflow-x: auto;
       padding-bottom: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+      -webkit-overflow-scrolling: touch;
     }
 
     .cat-pill {
@@ -474,7 +539,7 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-muted);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -503,14 +568,14 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      max-width: 460px;
+      max-width: 440px;
       width: 100%;
-      padding: 22px;
+      padding: 20px;
       box-shadow: 0 12px 40px rgba(0,0,0,0.3);
     }
 
-    .modal-box h3 { font-size: 1.05rem; margin-bottom: 10px; }
-    .modal-box ol { padding-left: 20px; font-size: 0.88rem; color: var(--text-muted); display: grid; gap: 8px; margin-bottom: 16px; }
+    .modal-box h3 { font-size: 1rem; margin-bottom: 10px; }
+    .modal-box ol { padding-left: 20px; font-size: 0.85rem; color: var(--text-muted); display: grid; gap: 8px; margin-bottom: 16px; }
 
     .toast {
       position: fixed;
@@ -521,7 +586,7 @@
       color: #fff;
       padding: 9px 16px;
       border-radius: 99px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       opacity: 0;
       pointer-events: none;
@@ -535,11 +600,17 @@
 
 <header>
   <div class="header-inner">
-    <div class="brand">
-      <div class="brand-icon">☪</div>
-      <div>
-        <h1>Munajat Doa</h1>
-        <p>34 Doa Shahih &amp; Qur'ani</p>
+    <div class="header-top-row">
+      <div class="brand">
+        <div class="brand-icon">☪</div>
+        <div>
+          <h1>Munajat Doa</h1>
+          <p>34 Doa Shahih &amp; Qur'ani</p>
+        </div>
+      </div>
+      <div class="header-quick-actions">
+        <button class="btn btn-primary" id="btnInstallPwa" onclick="handleInstallClick()">📲 Install</button>
+        <button class="btn" id="btnTheme" onclick="toggleTheme()" title="Mode Malam">🌙</button>
       </div>
     </div>
 
@@ -548,16 +619,14 @@
       <button class="btn" onclick="changeFontSize(2)" title="Perbesar Huruf Arab">ع+</button>
       <button class="btn" id="btnWbwTop" onclick="toggleOption('showWbw')">Per Kata</button>
       <button class="btn" onclick="toggleSettings()">⚙ Tampilan</button>
-      <button class="btn btn-primary" id="btnInstallPwa" onclick="handleInstallClick()">📲 Install</button>
-      <button class="btn" id="btnTheme" onclick="toggleTheme()" title="Mode Malam">🌙</button>
     </div>
   </div>
 </header>
 
 <div class="mode-bar">
   <div class="mode-tabs">
-    <button class="mode-tab active" id="tab-khusyuk" onclick="setMode('khusyuk')">🧘 Mode Khusyuk</button>
-    <button class="mode-tab" id="tab-all" onclick="setMode('all')">📖 Daftar (34 Doa)</button>
+    <button class="mode-tab active" id="tab-khusyuk" onclick="setMode('khusyuk')">🧘 Khusyuk</button>
+    <button class="mode-tab" id="tab-all" onclick="setMode('all')">📖 Daftar (34)</button>
     <button class="mode-tab" id="tab-fav" onclick="setMode('fav')">⭐ Favorit (<span id="favCount">0</span>)</button>
   </div>
 </div>
@@ -591,7 +660,7 @@
   <div class="modal-box">
     <h3>📲 Cara Install Munajat Doa di Android</h3>
     <ol>
-      <li>Buka halaman ini melalui <strong>Google Chrome</strong> di HP Android Anda (pastikan menggunakan alamat <code>https://</code>).</li>
+      <li>Buka halaman ini melalui <strong>Google Chrome</strong> di HP Android Anda.</li>
       <li>Ketuk ikon menu <strong>titik tiga (⋮)</strong> di pojok kanan atas browser Chrome.</li>
       <li>Pilih menu <strong>Tambahkan ke Layar utama</strong> (<em>Add to Home screen</em>) atau <strong>Install aplikasi</strong>.</li>
       <li>Ketuk <strong>Install</strong>. Aplikasi akan muncul di layar utama dan bisa dibuka penuh secara <strong>offline</strong> tanpa kuota internet.</li>
@@ -1143,7 +1212,7 @@ function renderCard(p, displayIndex, totalCount) {
   return `
     <article class="prayer-card">
       <div class="card-top">
-        <div>
+        <div class="card-title-wrap">
           <span class="badge-num">${displayIndex ? `${displayIndex}/${totalCount}` : `#${p.id}`}</span>
           <h2 class="prayer-title">${p.title}</h2>
           <div class="prayer-cat">${p.cat} • ${p.ref}</div>
@@ -1203,8 +1272,8 @@ function render() {
     root.innerHTML = `
       <div class="khusyuk-controls">
         <select class="khusyuk-select" onchange="state.khusyukIdx=Number(this.value); render();">${optionsHtml}</select>
-        <button class="btn ${state.khusyukFavOnly ? 'btn-active' : ''}" onclick="state.khusyukFavOnly=!state.khusyukFavOnly; state.khusyukIdx=0; render();">
-          ${state.khusyukFavOnly ? '⭐ Hanya Favorit' : '📚 Semua (34)'}
+        <button class="btn khusyuk-filter-btn ${state.khusyukFavOnly ? 'btn-active' : ''}" onclick="state.khusyukFavOnly=!state.khusyukFavOnly; state.khusyukIdx=0; render();">
+          ${state.khusyukFavOnly ? '⭐ Favorit' : '📚 Semua (34)'}
         </button>
       </div>
       <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
@@ -1305,7 +1374,7 @@ function closeInstallModal() {
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     const swCode = `
-      const CACHE = 'munajat-doa-v1';
+      const CACHE = 'munajat-doa-v2';
       self.addEventListener('install', e => {
         e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./'])));
         self.skipWaiting();
